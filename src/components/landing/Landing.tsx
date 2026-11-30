@@ -7,6 +7,7 @@ import { HeroTitles } from "./HeroTitles";
 import { HowItWorks } from "./HowItWorks";
 import { Logo } from "./Logo";
 import { PartnerContact } from "./PartnerContact";
+import { Solutions } from "./Solutions";
 import { TrustPoints } from "./TrustPoints";
 
 /**
@@ -47,6 +48,7 @@ export function Landing() {
       </div>
 
       <div data-hide-on-focus>
+        <Solutions />
         <HowItWorks />
         <Faq />
         <FinalCta />

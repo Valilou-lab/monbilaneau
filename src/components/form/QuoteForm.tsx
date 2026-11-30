@@ -28,11 +28,13 @@ import {
   type FieldErrors,
   type HouseholdId,
   type HousingId,
+  type NeedId,
   type OccupancyId,
   type QuoteFormData,
   type StepId,
 } from "./types";
 import { useLandingFocus } from "./useLandingFocus";
+import { PRESELECT_NEED_EVENT } from "./preselect";
 
 const ADVANCE_DELAY_MS = 320;
 const ELIGIBILITY_ERROR = "Impossible de vérifier les disponibilités pour le moment. Merci de réessayer.";
@@ -129,6 +131,20 @@ export function QuoteForm({ onFocusChange }: { onFocusChange?: (focused: boolean
   // From question 2 on, the rest of the landing is hidden: the visitor stays in the funnel.
   const formFocused = step !== "needs";
   useLandingFocus(formFocused, formRootRef);
+
+  // « Demander un devis » from a solution card: pre-tick the matching need on question 1.
+  useEffect(() => {
+    function onPreselect(event: Event) {
+      const need = (event as CustomEvent<NeedId>).detail;
+      if (!need) return;
+      setData((prev) => ({ ...prev, needs: prev.needs.includes(need) ? prev.needs : [...prev.needs.filter((n) => n !== "indecis"), need] }));
+      setStep("needs");
+      track("step_answer", { step_id: "solution_card", answer: need });
+      scrollQuoteFormIntoView(formRootRef.current);
+    }
+    window.addEventListener(PRESELECT_NEED_EVENT, onPreselect);
+    return () => window.removeEventListener(PRESELECT_NEED_EVENT, onPreselect);
+  }, []);
   useEffect(() => {
     onFocusChange?.(formFocused);
   }, [formFocused, onFocusChange]);
