@@ -50,7 +50,7 @@ export const V2_PARTNERS_REGISTRY: Record<V2PartnerId, V2RegisteredPartner> = {
     privacyPolicyUrl: null,
     contactChannels: ["phone", "email"],
     universes: ["adoucisseur", "osmoseur", "filtration"],
-    active: true,
+    active: false, // not shown for now: Culligan only
     demo: true,
   },
 };
@@ -95,8 +95,8 @@ export function resolveV2PartnersFromIds(ids: readonly string[]): V2RegisteredPa
   return partners;
 }
 
-/** Demo subset until the real buyer API is wired. */
-const MOCK_ELIGIBLE_PARTNER_IDS = ["culligan", "kinetico"] as const satisfies readonly V2PartnerId[];
+/** Demo: every eligible lead goes to Culligan until the real buyer API is wired. */
+const MOCK_ELIGIBLE_PARTNER_IDS = ["culligan"] as const satisfies readonly V2PartnerId[];
 
 export function getMockEligiblePartners(): V2RegisteredPartner[] {
   return resolveV2PartnersFromIds(MOCK_ELIGIBLE_PARTNER_IDS);

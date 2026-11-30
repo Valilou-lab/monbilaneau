@@ -20,13 +20,13 @@ Dès la question 2, tout ce qui suit le formulaire (FAQ, pied de page…) est ma
 
 | Élément | Démo actuelle | À brancher avant la mise en ligne |
 |---|---|---|
-| Éligibilité | Culligan + Kinetico pour toute demande (`src/lib/partners-registry.ts`) | Appel à l’API acheteurs dans `src/app/api/v2/eligibility/route.ts` |
+| Éligibilité | Culligan pour toute demande (`src/lib/partners-registry.ts`) | Appel à l’API acheteurs dans `src/app/api/v2/eligibility/route.ts` |
 | Partenaires | `demo: true`, sans URL de politique de confidentialité | URL officielle de chaque partenaire ; logo seulement avec son accord |
 | Code SMS | N’importe quel code à 6 chiffres est accepté, aucun SMS envoyé | Twilio Verify (`/api/verify/start` et `/check` de Couverture Mutuelle) |
 | Lead | Validé côté serveur, preuve de consentement reconstruite, **rien n’est envoyé** | Enregistrement + envoi à l’acheteur dans `src/app/api/v2/leads/route.ts` |
 | Pages légales | Modèles avec champs `[à compléter]` | Raison sociale, hébergeur, durées de conservation (`src/config/site.ts`) |
 
-`NEXT_PUBLIC_DEMO_MODE=false` désactive les partenaires de démo.
+`NEXT_PUBLIC_DEMO_MODE=false` désactive le partenaire de démo.
 
 ## Suivi (cockpit)
 

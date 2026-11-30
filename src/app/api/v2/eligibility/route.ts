@@ -8,7 +8,7 @@ export const runtime = "nodejs";
  * Eligibility = « to whom can this lead be sold? ».
  * Called after e-mail + phone, before any consent.
  *
- * DEMO: returns Culligan + Kinetico for every request.
+ * DEMO: returns Culligan for every request.
  *
  * LIVE (to wire): call the buyer / lead-distribution API here (ping), then map
  * the buyer ids to `V2_PARTNERS_REGISTRY`. Recommendation: send the buyers only
