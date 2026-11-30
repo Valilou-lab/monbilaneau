@@ -447,7 +447,7 @@ export function QuoteForm({ onFocusChange }: { onFocusChange?: (focused: boolean
             ) : null}
 
             {step === "eligiblePartners" ? (
-              <StepEligiblePartners partners={eligiblePartners} data={data} errors={errors} onPatch={patch} onConfirm={confirmDossier} />
+              <StepEligiblePartners partners={eligiblePartners} recommendation={recommendation} data={data} errors={errors} onPatch={patch} onConfirm={confirmDossier} />
             ) : null}
 
             {step === "phoneVerify" ? (

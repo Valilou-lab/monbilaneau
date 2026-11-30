@@ -34,6 +34,7 @@ export const V2_PARTNERS_REGISTRY: Record<V2PartnerId, V2RegisteredPartner> = {
   culligan: {
     id: "culligan",
     name: "Culligan",
+    logo: "/images/partners/culligan.png",
     websiteUrl: "https://www.culligan.fr/",
     // TODO: official URL to get from the partner (not verified).
     privacyPolicyUrl: null,

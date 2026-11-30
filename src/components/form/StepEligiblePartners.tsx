@@ -1,6 +1,7 @@
 "use client";
 
 import { buildV2PartnerConsentText } from "@/lib/consent";
+import { SOLUTION_COPY, type Recommendation } from "@/lib/recommendation";
 import { getV2PartnerById, getV2PartnerPrivacyPolicyUrl, resolveV2PartnersFromIds } from "@/lib/partners-registry";
 import { FormNavigation } from "./FormNavigation";
 import { ERROR, INPUT, LABEL } from "./formStyles";
@@ -8,6 +9,7 @@ import type { EligiblePartner, FieldErrors, QuoteFormData } from "./types";
 
 type Props = {
   partners: EligiblePartner[];
+  recommendation: Recommendation;
   data: QuoteFormData;
   errors: FieldErrors;
   disabled?: boolean;
@@ -26,11 +28,62 @@ function PartnerOfferBadge() {
   );
 }
 
+function FeaturedPartner({
+  partner,
+  recommendation,
+}: {
+  partner: { id: string; name: string };
+  recommendation: Recommendation;
+}) {
+  const logo = getV2PartnerById(partner.id)?.logo;
+  const privacyUrl = getV2PartnerPrivacyPolicyUrl(partner.id);
+  const solution = recommendation.solution === "a_definir" ? null : SOLUTION_COPY[recommendation.solution].title;
+  return (
+    <div>
+      <p className="text-center text-[0.95rem] font-semibold uppercase tracking-[0.08em] text-brand">Bonne nouvelle&nbsp;!</p>
+      <h2 className="mt-1 text-balance text-center text-[1.4rem] font-extrabold leading-tight tracking-[-0.02em] text-brand-deep sm:text-[1.6rem]">
+        {partner.name} peut vous proposer un devis gratuit
+      </h2>
+      <div className="mt-5 rounded-[22px] border-2 border-brand bg-white px-5 pb-5 pt-6 text-center shadow-[0_16px_36px_-20px_rgba(3,105,161,0.55)]">
+        <div className="flex h-16 items-center justify-center sm:h-20">
+          {logo ? (
+            // eslint-disable-next-line @next/next/no-img-element -- partner logo
+            <img src={logo} alt={partner.name} className="h-full w-auto max-w-[75%] object-contain" draggable={false} />
+          ) : (
+            <span className="text-[1.8rem] font-extrabold text-brand-deep">{partner.name}</span>
+          )}
+        </div>
+        <p className="mt-3 text-[0.98rem] text-zinc-600">Spécialiste du traitement de l’eau</p>
+        {solution ? (
+          <p className="mx-auto mt-3 inline-block rounded-full bg-brand-soft px-4 py-1.5 text-[0.95rem] font-semibold text-brand-deep">
+            Votre projet&nbsp;: {solution}
+          </p>
+        ) : null}
+        <ul className="mx-auto mt-4 grid max-w-[22rem] gap-2 text-left">
+          {["Devis gratuit et sans engagement", "Étude de votre besoin par téléphone", "Installation et entretien expliqués"].map((item) => (
+            <li key={item} className="flex items-center gap-2.5 text-[0.98rem] font-medium text-zinc-800">
+              <span aria-hidden className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[0.65rem] font-bold text-white">
+                ✓
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+        {privacyUrl ? (
+          <a href={privacyUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-[0.75rem] font-medium text-zinc-500 underline-offset-2 hover:text-brand hover:underline">
+            Protection de vos données&nbsp;↗
+          </a>
+        ) : null}
+      </div>
+    </div>
+  );
+}
+
 /**
  * Post-eligibility: partners returned by the API + identity + dynamic consent.
  * Same layout as the Couverture Mutuelle V2 « Ces organismes peuvent vous proposer des devis ».
  */
-export function StepEligiblePartners({ partners, data, errors, disabled = false, onPatch, onConfirm }: Props) {
+export function StepEligiblePartners({ partners, recommendation, data, errors, disabled = false, onPatch, onConfirm }: Props) {
   const safePartners = resolveV2PartnersFromIds(partners.map((p) => p.id));
   // Display preview only — the authoritative text is rebuilt in /api/v2/leads.
   const consentText = buildV2PartnerConsentText(safePartners);
@@ -55,6 +108,10 @@ export function StepEligiblePartners({ partners, data, errors, disabled = false,
 
   return (
     <div>
+      {safePartners.length === 1 ? (
+        <FeaturedPartner partner={safePartners[0]!} recommendation={recommendation} />
+      ) : (
+        <>
       <h2 className="text-balance text-center text-[1.3rem] font-extrabold leading-tight tracking-[-0.02em] text-brand-deep sm:text-[1.5rem]">
         {safePartners.length > 1 ? "Ces professionnels peuvent vous proposer un devis gratuit" : "Ce professionnel peut vous proposer un devis gratuit"}
       </h2>
@@ -94,6 +151,8 @@ export function StepEligiblePartners({ partners, data, errors, disabled = false,
           );
         })}
       </ul>
+        </>
+      )}
 
       <div className="mt-5 flex gap-3 rounded-[18px] border border-brand-muted bg-brand-soft px-3.5 py-3.5 text-left sm:px-4">
         <span aria-hidden className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-white">
