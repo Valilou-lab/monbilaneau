@@ -1,7 +1,7 @@
 const STEPS = [
   { title: "Vous décrivez votre projet", text: "Calcaire, eau de boisson, goût : vous répondez à quelques questions sur votre besoin et votre logement." },
   { title: "Nous identifions les professionnels", text: "Nous vérifions quels professionnels du traitement de l’eau interviennent dans votre secteur." },
-  { title: "Vous choisissez d’être recontacté", text: "Vous voyez leurs noms avant d’envoyer quoi que ce soit. Un conseiller vous rappelle pour vous proposer un devis." },
+  { title: "Vous choisissez d’être recontacté", text: "Vous voyez leurs noms avant d’envoyer quoi que ce soit. Un conseiller vous rappelle pour vous proposer un devis gratuit." },
 ];
 
 export function HowItWorks() {

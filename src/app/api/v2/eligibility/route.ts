@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { createV2EligibilityToken } from "@/lib/eligibility-token";
 import { getMockEligiblePartners } from "@/lib/partners-registry";
+import { recommend } from "@/lib/recommendation";
 
 export const runtime = "nodejs";
 
@@ -25,8 +26,18 @@ export async function POST(request: Request) {
     // Empty body accepted in demo mode.
   }
 
+  const needs = Array.isArray(body.needs) ? body.needs.filter((n): n is string => typeof n === "string") : [];
+  const recommendation = recommend({
+    needs,
+    housing: typeof body.housing === "string" ? body.housing : "",
+    occupancy: typeof body.occupancy === "string" ? body.occupancy : "",
+  });
+
+  // LIVE: send `criteria` (incl. solution + tier) to the buyer API to know who buys this lead.
   const criteria = {
-    needs: Array.isArray(body.needs) ? body.needs.join(",") : "",
+    solution: recommendation.solution,
+    tier: recommendation.tier,
+    needs: needs.join(","),
     housing: body.housing,
     occupancy: body.occupancy,
     household: body.household,

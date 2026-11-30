@@ -1,6 +1,6 @@
 const POINTS = [
   { title: "Rapide", text: "6 questions simples" },
-  { title: "Sans engagement", text: "Une demande de devis ne vous oblige à rien" },
+  { title: "Devis gratuit", text: "Et sans engagement : vous restez libre" },
   { title: "Vous gardez la main", text: "Vos coordonnées ne sont transmises qu’avec votre accord" },
 ];
 

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: `${SITE.name} — Trouvez la solution adaptée à votre eau`,
   description:
-    "Calcaire, goût, eau de boisson : répondez à quelques questions et recevez un devis de professionnels du traitement de l’eau de votre secteur.",
+    "Calcaire, goût, eau de boisson : répondez à quelques questions et recevez un devis gratuit de professionnels du traitement de l’eau de votre secteur.",
   // Demo: keep out of search engines until go-live.
   robots: { index: false, follow: false },
   openGraph: {

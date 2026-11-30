@@ -16,6 +16,8 @@ import { StepNeeds } from "./StepNeeds";
 import { StepPhoneVerify } from "./StepPhoneVerify";
 import { isPostalStepComplete, StepPostal } from "./StepPostal";
 import { StepSearching } from "./StepSearching";
+import { StepResult } from "./StepResult";
+import { recommend } from "@/lib/recommendation";
 import { validateEmailOnServer, validateEmailPhone, EMAIL_INVALID_MESSAGE } from "./emailValidation";
 import { IconCle, IconContrat, IconImmeuble, IconMaison, IconPersonnes } from "./icons";
 import {
@@ -152,6 +154,11 @@ export function QuoteForm({ onFocusChange }: { onFocusChange?: (focused: boolean
   useEffect(() => {
     track("step_view", { step_id: step, step_index: flowIndex + 1 });
     if (step === "needs") track("funnel_start");
+    if (step === "result") {
+      const r = recommend({ needs: data.needs, housing: data.housing, occupancy: data.occupancy });
+      track("result_shown", { solution: r.solution, tier: r.tier });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fire once per step view
   }, [step, flowIndex]);
 
   const patch = useCallback((partial: Partial<QuoteFormData>) => {
@@ -222,7 +229,7 @@ export function QuoteForm({ onFocusChange }: { onFocusChange?: (focused: boolean
       return;
     }
     track("step_answer", { step_id: "postal", answer: data.postalCode.slice(0, 2) });
-    advanceAfterDelay("contact");
+    advanceAfterDelay("result");
   }, [advanceAfterDelay, data, isAdvancing]);
 
   const checkEligibility = useCallback(
@@ -331,6 +338,11 @@ export function QuoteForm({ onFocusChange }: { onFocusChange?: (focused: boolean
   const setCitiesOptions = useCallback((citiesOptions: string[]) => patch({ citiesOptions }), [patch]);
   const setCity = useCallback((city: string) => patch({ city }), [patch]);
 
+  const recommendation = useMemo(
+    () => recommend({ needs: data.needs, housing: data.housing, occupancy: data.occupancy, household: data.household }),
+    [data.needs, data.housing, data.occupancy, data.household],
+  );
+
   const partnerNames = useMemo(() => eligiblePartners.map((p) => p.name), [eligiblePartners]);
 
   return (
@@ -407,6 +419,16 @@ export function QuoteForm({ onFocusChange }: { onFocusChange?: (focused: boolean
                 onCitiesLoaded={setCitiesOptions}
                 onCity={setCity}
                 onNext={goNextFromPostal}
+              />
+            ) : null}
+
+            {step === "result" ? (
+              <StepResult
+                recommendation={recommendation}
+                onNext={() => {
+                  track("step_answer", { step_id: "result", answer: recommendation.solution });
+                  goTo("contact");
+                }}
               />
             ) : null}
 

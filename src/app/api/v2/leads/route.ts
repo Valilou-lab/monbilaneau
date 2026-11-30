@@ -3,6 +3,7 @@ import { buildV2ConsentRecord } from "@/lib/consent";
 import { verifyV2EligibilityToken } from "@/lib/eligibility-token";
 import type { V2LeadErrorResponse, V2LeadRequestBody, V2LeadResponse } from "@/lib/lead-types";
 import { isDemoMode, resolveV2PartnersFromIds } from "@/lib/partners-registry";
+import { recommend } from "@/lib/recommendation";
 
 export const runtime = "nodejs";
 
@@ -56,6 +57,12 @@ export async function POST(request: Request) {
 
   const consent = buildV2ConsentRecord(partners, new Date().toISOString());
   const leadId = crypto.randomUUID();
+  // Recomputed server-side from the answers — sent to the buyer with the lead.
+  const recommendation = recommend({
+    needs: Array.isArray(body.form.needs) ? body.form.needs : [],
+    housing: String(body.form.housing ?? ""),
+    occupancy: String(body.form.occupancy ?? ""),
+  });
 
   // LIVE: persist { leadId, form, meta (UTM / session), consent, ip, userAgent } and deliver to buyers.
 
@@ -63,6 +70,7 @@ export async function POST(request: Request) {
     success: true,
     mode: isDemoMode() ? "demo" : "live",
     leadId,
+    recommendation,
     consent,
   } satisfies V2LeadResponse);
 }

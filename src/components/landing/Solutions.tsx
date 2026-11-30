@@ -144,7 +144,7 @@ export function Solutions() {
                     : "border-[2.5px] border-brand bg-white text-brand hover:bg-brand hover:text-white"
                 }`}
               >
-                Devis {s.id === "filtre" ? "filtre" : s.id === "osmoseur" ? "osmoseur" : "adoucisseur"}
+                Devis {s.id === "filtre" ? "filtre" : s.id === "osmoseur" ? "osmoseur" : "adoucisseur"} gratuit
               </button>
             </article>
           ))}

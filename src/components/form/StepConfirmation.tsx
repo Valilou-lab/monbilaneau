@@ -32,7 +32,7 @@ export function StepConfirmation({ partnerNames }: Props) {
         <p className="text-sm font-bold leading-snug sm:text-base">Gardez votre téléphone à proximité</p>
         <p className="mt-1.5 text-sm font-medium leading-snug text-zinc-700">
           Un conseiller {names ? <strong className="font-bold text-brand-deep">{names}</strong> : null} va vous contacter pour étudier votre projet et vous
-          proposer un devis.
+          proposer un devis gratuit.
         </p>
       </div>
       <p className="mx-auto mt-3 max-w-md px-1 text-center text-xs font-medium leading-snug text-zinc-500 sm:text-[0.8125rem]">

@@ -1,6 +1,7 @@
 import type { QuoteFormData } from "@/components/form/types";
 import type { StoredAcquisition } from "./acquisition";
 import type { V2ConsentRecord } from "./consent";
+import type { Recommendation } from "./recommendation";
 
 /** Client → `POST /api/v2/leads`. */
 export type V2LeadRequestBody = {
@@ -18,6 +19,7 @@ export type V2LeadResponse = {
   success: true;
   mode: "demo" | "live";
   leadId: string;
+  recommendation: Recommendation;
   consent: V2ConsentRecord;
 };
 

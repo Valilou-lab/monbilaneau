@@ -6,7 +6,7 @@ export function HeroTitles({ className = "" }: { className?: string }) {
         <span className="block text-brand">trouvez la solution pour votre eau</span>
       </h1>
       <p className="mx-auto mt-3 hidden max-w-[30rem] text-[1.05rem] leading-snug text-zinc-600 sm:block">
-        Quelques questions, et des professionnels du traitement de l’eau de votre secteur vous proposent un devis.
+        Quelques questions, et des professionnels du traitement de l’eau de votre secteur vous proposent un devis gratuit.
       </p>
     </div>
   );

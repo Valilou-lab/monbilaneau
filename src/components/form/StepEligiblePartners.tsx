@@ -21,7 +21,7 @@ function PartnerOfferBadge() {
       <span aria-hidden className="mt-[1px] inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[0.6rem] font-bold text-white">
         ✓
       </span>
-      <span>Peut vous proposer un devis</span>
+      <span>Peut vous proposer un devis gratuit</span>
     </p>
   );
 }
@@ -56,7 +56,7 @@ export function StepEligiblePartners({ partners, data, errors, disabled = false,
   return (
     <div>
       <h2 className="text-balance text-center text-[1.3rem] font-extrabold leading-tight tracking-[-0.02em] text-brand-deep sm:text-[1.5rem]">
-        {safePartners.length > 1 ? "Ces professionnels peuvent vous proposer un devis" : "Ce professionnel peut vous proposer un devis"}
+        {safePartners.length > 1 ? "Ces professionnels peuvent vous proposer un devis gratuit" : "Ce professionnel peut vous proposer un devis gratuit"}
       </h2>
 
       <ul className={`mt-5 grid gap-2 sm:gap-3 ${gridCols}`}>

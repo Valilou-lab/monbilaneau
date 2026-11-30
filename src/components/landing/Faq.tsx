@@ -11,8 +11,8 @@ const FAQ = [
       "Uniquement les professionnels dont le nom s’affiche à la fin du formulaire, et seulement si vous cochez la case de consentement. Sans votre accord, vos coordonnées ne sont transmises à personne.",
   },
   {
-    question: "Ma demande m’engage-t-elle ?",
-    answer: "Non. Le professionnel étudie votre projet et vous propose un devis : vous êtes libre de l’accepter ou non.",
+    question: "Le devis est-il gratuit ?",
+    answer: "Oui. Le devis est gratuit et sans engagement : le professionnel étudie votre projet, vous êtes libre de l’accepter ou non.",
   },
   {
     question: "Adoucisseur, osmoseur ou filtre : comment choisir ?",

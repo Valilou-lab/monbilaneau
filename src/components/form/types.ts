@@ -41,6 +41,7 @@ export type StepId =
   | "occupancy"
   | "household"
   | "postal"
+  | "result"
   | "contact"
   | "searching"
   | "eligiblePartners"
@@ -57,8 +58,15 @@ export const QUESTION_STEPS: StepId[] = [
   "contact",
 ];
 
+/** Full order: the « result » screen sits between the postal code and the contact step. */
 export const FLOW_STEPS: StepId[] = [
-  ...QUESTION_STEPS,
+  "needs",
+  "housing",
+  "occupancy",
+  "household",
+  "postal",
+  "result",
+  "contact",
   "searching",
   "eligiblePartners",
   "phoneVerify",

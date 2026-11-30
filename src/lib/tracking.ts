@@ -7,6 +7,7 @@ export type FunnelEvent =
   | "funnel_start"
   | "step_view"
   | "step_answer"
+  | "result_shown"
   | "eligibility_requested"
   | "eligibility_result"
   | "otp_requested"
