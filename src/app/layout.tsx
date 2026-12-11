@@ -11,8 +11,7 @@ export const metadata: Metadata = {
   title: `${SITE.name} — Trouvez la solution adaptée à votre eau`,
   description:
     "Calcaire, goût, eau de boisson : répondez à quelques questions et recevez un devis gratuit de professionnels du traitement de l’eau de votre secteur.",
-  // Demo: keep out of search engines until go-live.
-  robots: { index: false, follow: false },
+  // Main site (www): indexable. The SEA landing lives on devis.monbilaneau.fr (separate project, noindex).
   openGraph: {
     type: "website",
     locale: "fr_FR",
