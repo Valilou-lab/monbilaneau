@@ -15,6 +15,9 @@ export function HeroTitles({ className = "" }: { className?: string }) {
       <div className="mt-2.5 flex justify-center">
         <ReviewsBadge />
       </div>
+      <a href="#test-eau" className="mt-2 inline-block text-[0.95rem] font-semibold text-brand underline underline-offset-4 hover:text-brand-deep">
+        Ou testez d’abord l’eau de votre commune ↓
+      </a>
     </div>
   );
 }

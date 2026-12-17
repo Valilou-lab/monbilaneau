@@ -13,6 +13,7 @@ import { Solutions } from "./Solutions";
 import { TrustBar } from "./TrustBar";
 import { TrustPoints } from "./TrustPoints";
 import { WaterConcerns } from "./WaterConcerns";
+import { WaterTest } from "./WaterTest";
 
 /**
  * Same chrome as Couverture Mutuelle `/devis`: logo, short title, form in a
@@ -55,6 +56,7 @@ export function Landing() {
         <div className="hidden lg:block">
           <TrustBar />
         </div>
+        <WaterTest />
         <HowItWorks />
         <WaterConcerns />
         <OsmoseurBenefits />

@@ -12,7 +12,10 @@ export type FunnelEvent =
   | "eligibility_result"
   | "otp_requested"
   | "lead_submitted"
-  | "lead_error";
+  | "lead_error"
+  | "water_test_submitted"
+  | "water_test_result"
+  | "water_test_cta";
 
 type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
 
