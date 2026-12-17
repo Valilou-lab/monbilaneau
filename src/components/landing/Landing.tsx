@@ -6,9 +6,14 @@ import { Footer } from "./Footer";
 import { HeroTitles } from "./HeroTitles";
 import { HowItWorks } from "./HowItWorks";
 import { Logo } from "./Logo";
+import { OsmoseurBenefits } from "./OsmoseurBenefits";
 import { PartnerContact } from "./PartnerContact";
+import { ReviewsSection } from "./ReviewsBadge";
 import { Solutions } from "./Solutions";
+import { TrustBar } from "./TrustBar";
 import { TrustPoints } from "./TrustPoints";
+import { WaterConcerns } from "./WaterConcerns";
+import { WaterTest } from "./WaterTest";
 
 /**
  * Same chrome as Couverture Mutuelle `/devis`: logo, short title, form in a
@@ -48,8 +53,15 @@ export function Landing() {
       </div>
 
       <div data-hide-on-focus>
-        <Solutions />
+        <div className="hidden lg:block">
+          <TrustBar />
+        </div>
+        <WaterTest />
         <HowItWorks />
+        <WaterConcerns />
+        <OsmoseurBenefits />
+        <Solutions />
+        <ReviewsSection />
         <Faq />
         <FinalCta />
         <PartnerContact />
